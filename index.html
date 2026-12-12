@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
+<title>BILXMOD — Media Vault</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#0b0e16;--panel:#151a27;--line:rgba(255,255,255,.1);--gold:#e7b84e;--red:#d94a50;--blue:#397bdc;--white:#f5f6fa;--muted:#9ba4b7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#342018 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#142d54 0,transparent 36%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}.shell{max-width:1100px;margin:auto;padding:26px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}.brand{font:700 25px 'Space Grotesk';letter-spacing:2px}.brand span{color:var(--gold)}.beta{font-size:11px;color:#f5d68c;border:1px solid #8d6b2d;padding:5px 9px;border-radius:30px;letter-spacing:1px}
+.hero{padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(130deg,rgba(217,74,80,.16),rgba(57,123,220,.12) 58%,rgba(231,184,78,.13)),rgba(20,25,38,.82);box-shadow:0 24px 70px #0008,inset 0 1px #ffffff14;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #e7b84e33;border-radius:50%;right:-75px;top:-110px;box-shadow:0 0 0 20px #e7b84e0b,0 0 0 45px #e7b84e08}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font:600 clamp(27px,5vw,43px) 'Space Grotesk';margin:10px 0}.hero p{color:#c1c8d5;max-width:600px;line-height:1.7;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:11px;padding:11px 16px;color:white;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 7px 18px #0004}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.gold{background:linear-gradient(135deg,#f0ca72,#a97820);color:#1a1720}.red{background:linear-gradient(135deg,#ed6267,#a92735)}.blue{background:linear-gradient(135deg,#5798f2,#2454a8)}.ghost{background:#ffffff0c;border:1px solid var(--line)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px;flex-wrap:wrap}.toolbar h2{font:600 20px 'Space Grotesk';margin:0}.search{background:#111622;border:1px solid var(--line);border-radius:10px;color:white;padding:10px 13px;min-width:210px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.card{background:linear-gradient(145deg,#1a2030,#111621);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 15px 35px #0005;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#e7b84e66}.thumb{height:145px;background:linear-gradient(135deg,#29202a,#182b45);display:flex;align-items:center;justify-content:center;color:#e8c46d;font:600 28px 'Space Grotesk';overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.cardbody{padding:15px}.card h3{font-size:15px;margin:0 0 7px}.desc{color:var(--muted);font-size:12px;line-height:1.5;min-height:18px}.url{font-size:11px;color:#8eb7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:13px 0}.cardactions{display:flex;gap:8px}.cardactions button{flex:1;padding:9px 8px;font-size:12px}
+.empty{padding:34px;text-align:center;color:var(--muted);border:1px dashed #ffffff25;border-radius:16px;grid-column:1/-1}
+.overlay{position:fixed;inset:0;background:#05070cbd;display:none;align-items:center;justify-content:center;padding:18px;z-index:5;backdrop-filter:blur(8px)}.overlay.show{display:flex}.modal{width:min(430px,100%);background:#171d2b;border:1px solid #ffffff20;border-radius:20px;padding:23px;box-shadow:0 30px 90px #000b}.modal h2{font:600 22px 'Space Grotesk';margin:0 0 7px}.modal p{font-size:13px;color:var(--muted);line-height:1.6}.field{display:block;margin:14px 0}.field span{display:block;font-size:12px;color:#cbd1dc;margin-bottom:7px}.field input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d121d;color:white;outline:none}.field input:focus,.search:focus{border-color:var(--gold)}.modalfoot{display:flex;gap:9px;margin-top:18px}.modalfoot button{flex:1}.notice{font-size:11px;color:#d5b96e;margin-top:14px;line-height:1.5}.adminbar{display:none;align-items:center;gap:8px;flex-wrap:wrap}.adminbar.show{display:flex}.foot{margin-top:35px;text-align:center;color:#778196;font-size:11px}
+@media(max-width:600px){.shell{padding:18px 14px 40px}.hero{padding:23px}.top{margin-bottom:20px}.search{width:100%}.toolbar{align-items:stretch}.toolbar h2{margin-bottom:3px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="top"><div class="brand">BIL<span>X</span>MOD</div><div style="display:flex;align-items:center;gap:10px"><span class="beta">BETA 0.1</span><button class="btn ghost" id="loginBtn">Login admin</button><button class="btn red" id="logoutBtn" style="display:none">Keluar</button></div></header>
+ <section class="hero">
+  <div class="eyebrow">PERSONAL MEDIA DIRECTORY</div>
+  <h1>Simpan. Temukan. Bagikan.</h1>
+  <p>Ruang sederhana untuk mengumpulkan tautan media dan file favorit. Pilih item, buka tautannya, atau salin link dengan cepat.</p>
+  <div class="actions"><button class="btn gold" onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})">Jelajahi koleksi ↓</button><span class="btn ghost" style="cursor:default">Red · Gold · Blue</span></div>
+ </section>
+ <div class="toolbar"><h2>Koleksi media</h2><input class="search" id="search" placeholder="Cari nama atau deskripsi..."></div>
+ <div class="adminbar" id="adminbar" style="margin-bottom:15px"><button class="btn gold" id="addBtn">＋ Tambah link</button><button class="btn blue" id="exportBtn">Ekspor data</button><label class="btn ghost" style="cursor:pointer">Impor data<input type="file" id="importFile" accept="application/json" hidden></label></div>
+ <section class="grid" id="library"><div class="empty">Belum ada media. Admin dapat login untuk menambahkan link pertama.</div></section>
+ <div class="foot">BILXMOD BETA · Media directory concept</div>
+</div>
+<div class="overlay" id="loginModal"><div class="modal"><h2>Admin access</h2><p>Masuk untuk mengelola koleksi BILXMOD.</p><label class="field"><span>Username</span><input id="username" autocomplete="username" placeholder="Masukkan username"></label><label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password"></label><div class="modalfoot"><button class="btn ghost" data-close="loginModal">Batal</button><button class="btn gold" id="doLogin">Masuk</button></div><div class="notice">Mode beta: login ini hanya untuk uji tampilan, bukan sistem keamanan untuk website publik.</div></div></div>
+<div class="overlay" id="itemModal"><div class="modal"><h2 id="formTitle">Tambah media</h2><p>Isi detail tautan yang ingin ditampilkan.</p><label class="field"><span>Nama media</span><input id="itemTitle" placeholder="Contoh: Video tutorial"></label><label class="field"><span>Link media (https://...)</span><input id="itemUrl" placeholder="https://"></label><label class="field"><span>Deskripsi singkat</span><input id="itemDesc" placeholder="Keterangan media"></label><label class="field"><span>URL gambar sampul (opsional)</span><input id="itemImage" placeholder="https://..."></label><label class="field"><span>Atau pilih gambar dari perangkat</span><input id="itemFile" type="file" accept="image/*"></label><div class="modalfoot"><button class="btn ghost" data-close="itemModal">Batal</button><button class="btn gold" id="saveItem">Simpan</button></div></div></div>
+<script>
+const DEMO_USER='BILZ', DEMO_PASS='BIL1';
+const KEY='bilxmod_beta_items_v1';
+let items=JSON.parse(localStorage.getItem(KEY)||'[]'), editing=null, coverData='';
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(items));render()}
+function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=$('search').value.toLowerCase();const list=items.filter(x=>(x.title+' '+x.desc).toLowerCase().includes(q));$('library').innerHTML=list.length?list.map(x=>`<article class="card"><div class="thumb">${x.image?`<img src="${esc(x.image)}" alt="">`:'BILXMOD'}</div><div class="cardbody"><h3>${esc(x.title)}</h3><div class="desc">${esc(x.desc||'Media link')}</div><div class="url">${esc(x.url)}</div><div class="cardactions"><button class="btn blue" onclick="openLink('${x.id}')">Buka link ↗</button><button class="btn gold" onclick="copyLink('${x.id}')">Salin</button>${$('adminbar').classList.contains('show')?`<button class="btn ghost" onclick="editItem('${x.id}')">Edit</button><button class="btn red" onclick="deleteItem('${x.id}')">Hapus</button>`:''}</div></div></article>`).join(''):'<div class="empty">Tidak ada media yang cocok. Coba kata kunci lain.</div>'}
+function openLink(id){const x=items.find(i=>i.id===id);if(x)window.open(x.url,'_blank','noopener')}
+async function copyLink(id){const x=items.find(i=>i.id===id);if(!x)return;try{await navigator.clipboard.writeText(x.url);alert('Link berhasil disalin.')}catch{prompt('Salin link ini:',x.url)}}
+function login(){if($('username').value===DEMO_USER&&$('password').value===DEMO_PASS){$('loginModal').classList.remove('show');$('adminbar').classList.add('show');$('loginBtn').style.display='none';$('logoutBtn').style.display='inline-block';render()}else alert('Username atau password salah.')}
+$('loginBtn').onclick=()=>$('loginModal').classList.add('show');$('logoutBtn').onclick=()=>{ $('adminbar').classList.remove('show');$('loginBtn').style.display='inline-block';$('logoutBtn').style.display='none';render()};$('doLogin').onclick=login;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).classList.remove('show'));
+function resetForm(){$('itemTitle').value='';$('itemUrl').value='';$('itemDesc').value='';$('itemImage').value='';$('itemFile').value='';coverData='';editing=null}
+$('addBtn').onclick=()=>{resetForm();$('formTitle').textContent='Tambah media';$('itemModal').classList.add('show')};
+$('itemFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1500000){alert('Ukuran gambar maksimal 1.5 MB untuk demo beta.');e.target.value='';return}const r=new FileReader();r.onload=()=>coverData=r.result;r.readAsDataURL(f)};
+$('saveItem').onclick=()=>{const title=$('itemTitle').value.trim(),url=safeUrl($('itemUrl').value.trim());if(!title||!url){alert('Isi nama dan link http/https yang valid.');return}const old=items.find(x=>x.id===editing);const image=coverData||$('itemImage').value.trim()||(old?old.image:'');const data={id:editing||String(Date.now()),title,url,desc:$('itemDesc').value.trim(),image};if(editing)items=items.map(x=>x.id===editing?data:x);else items.unshift(data);persist();$('itemModal').classList.remove('show');resetForm()};
+function editItem(id){const x=items.find(i=>i.id===id);if(!x)return;editing=id;$('formTitle').textContent='Edit media';$('itemTitle').value=x.title;$('itemUrl').value=x.url;$('itemDesc').value=x.desc;$('itemImage').value=x.image.startsWith('data:')?'':x.image;coverData=x.image.startsWith('data:')?x.image:'';$('itemModal').classList.add('show')}
+function deleteItem(id){if(confirm('Hapus item ini?')){items=items.filter(x=>x.id!==id);persist()}}
+$('search').oninput=render;
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bilxmod-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();items=data.filter(x=>x.title&&safeUrl(x.url)).map(x=>({...x,url:safeUrl(x.url)}));persist();alert('Data berhasil diimpor.')}catch{alert('File JSON tidak valid.')}};r.readAsText(f);e.target.value=''};
+render();
+</script>
+</body>
+</html>
